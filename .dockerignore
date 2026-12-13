@@ -1,0 +1,9 @@
+.git
+.github
+.env
+infra/
+tests/
+triage/
+__pycache__/
+*.md
+Dockerfile
