@@ -38,3 +38,13 @@
 
 ## 5. Automated Risk Triage — Real Trivy Export vs. Enriched Mock Dataset
 * **Raw Trivy output vs. P0–P4 Risk Matrix:** *(explain what metadata a raw SCA scanner lacks — asset exposure, CISA KEV status, code reachability — and why a CVSS 9.8/10.0 `UNREACHABLE` CVE drops to `P4` while an actively exploited CVE escalates to `P0`)*
+
+## 2. Static Application Security Testing — Semgrep (C2)
+
+* **SQL Injection:** remplacement de l'interpolation de `merchant_id` par une requête SQL paramétrée.
+* **Command Injection:** suppression de `shell=True` et utilisation d'une liste d'arguments pour `subprocess.check_output`.
+* **Unsafe YAML deserialization:** remplacement de `yaml.load()` par `yaml.safe_load()`.
+* **MD5 exception:** conservation de MD5 uniquement pour produire l'ETag HTTP attendu par le contrat CDN. Cette utilisation n'est pas destinée à la sécurité cryptographique. Une directive `nosemgrep` documente cette exception.
+* **GitHub Actions supply chain:** remplacement des tags et branches mutables par des références SHA complètes.
+* **Quality Gate:** scan Semgrep avec `p/default` et `--error`. Les alertes restantes concernent le Dockerfile et le manifeste Kubernetes, dans le périmètre C4/C5.
+* **Reporting:** génération d'un rapport SARIF et publication dans GitHub Security, avec conservation du rapport comme artefact.
