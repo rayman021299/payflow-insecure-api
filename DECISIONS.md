@@ -6,9 +6,11 @@
 ---
 
 ## 1. Secret Management — Gitleaks, TruffleHog & Revocation
-* **Secrets purged via `git-filter-repo`:** *(list cleaned files/commits in `.env` and `app/config.py`)*
-* **TruffleHog active verification proof (temporary live secret + revocation):** *(document the temporary zero-privilege secret tested, verified detection, immediate revocation, return to `0 verified`, and why revocation always takes priority over history rewriting)*
-* **`.gitleaks.toml` allowlist rationale:** *(justify scoping the allowlist strictly to the test fixture in `tests/test_api.py`)*
+
+* **Secrets purged via `git-filter-repo`:** suppression du fichier `.env` de l'historique et remplacement des valeurs codées en dur dans `app/config.py` par des variables d'environnement (`os.getenv`). Les anciennes références accessibles ont été contrôlées.
+* **TruffleHog active verification proof:** scan final avec `--only-verified` : aucune détection vérifiée, code de sortie 0. La démonstration avec un secret temporaire sans privilège et sa révocation immédiate reste à réaliser.
+* **Gitleaks:** scan historique final sans détection après configuration de l'allowlist.
+* **`.gitleaks.toml` allowlist rationale:** exception limitée au fichier `tests/test_api.py` et à la valeur exacte de la clé Stripe fictive utilisée pour les tests. Les autres détections restent actives.
 
 ---
 
