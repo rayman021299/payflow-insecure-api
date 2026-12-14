@@ -48,3 +48,13 @@
 * **GitHub Actions supply chain:** remplacement des tags et branches mutables par des références SHA complètes.
 * **Quality Gate:** scan Semgrep avec `p/default` et `--error`. Les alertes restantes concernent le Dockerfile et le manifeste Kubernetes, dans le périmètre C4/C5.
 * **Reporting:** génération d'un rapport SARIF et publication dans GitHub Security, avec conservation du rapport comme artefact.
+
+## 3. Dependency Vulnerability Management — Trivy (C3)
+
+* **Initial assessment:** conservation du rapport initial `triage/trivy_initial_report.json` pour permettre la comparaison avec l'état corrigé et alimenter le triage C6.
+* **Before remediation:** le scan Trivy a identifié des vulnérabilités HIGH sur `python-multipart` 0.0.6 et `urllib3` 1.26.16.
+* **Remediation:** mise à jour de `python-multipart` vers 0.0.31 et de `urllib3` vers 2.8.0 dans `requirements.txt`.
+* **Validation:** le scan après correction ne détecte plus aucune vulnérabilité HIGH ou CRITICAL avec les filtres `--severity HIGH,CRITICAL` et `--ignore-unfixed`. `pip check` ne signale aucun conflit et les six tests passent.
+* **Reachability:** le résultat Trivy identifie des dépendances vulnérables, mais ne démontre pas à lui seul que les chemins de code vulnérables sont atteignables. Aucune conclusion d'inatteignabilité n'est revendiquée.
+* **Exceptions:** aucune CVE n'est ignorée manuellement dans `.trivyignore`.
+* **CI/CD:** workflow Trivy filesystem avec génération SARIF, publication GitHub Security, archivage JSON/SARIF et Quality Gate HIGH/CRITICAL.
