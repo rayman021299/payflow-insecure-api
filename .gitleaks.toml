@@ -1,0 +1,9 @@
+[allowlist]
+description = "Allow only the mock Stripe test key"
+condition = "AND"
+paths = [
+    '''tests/test_api\.py'''
+]
+regexes = [
+    '''sk_test_51PayFlowUnitTestMockKey00000000000000000000000000'''
+]
