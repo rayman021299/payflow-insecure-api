@@ -1,21 +1,20 @@
-# VULNERABLE DOCKERFILE — Accumulates the 3 critical containerization mistakes!
-FROM python:3.12
+FROM cgr.dev/chainguard/python:latest-dev AS builder
 
 WORKDIR /app
-
-# Installs unnecessary attack & debug tools directly into production image
-RUN apt-get update && apt-get install -y \
-    curl \
-    wget \
-    netcat-openbsd \
-    vim
+RUN python -m venv /home/nonroot/venv
+ENV PATH="/home/nonroot/venv/bin:$PATH"
 
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Copies the entire repository (including .git, infra, tests) without .dockerignore
-COPY . .
+FROM cgr.dev/chainguard/python:latest
 
-# Runs as root (UID 0) by default!
+WORKDIR /app
+ENV PATH="/home/nonroot/venv/bin:$PATH"
+
+COPY --from=builder --chown=65532:65532 /home/nonroot/venv /home/nonroot/venv
+COPY --chown=65532:65532 app ./app
+
+USER 65532:65532
 EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+ENTRYPOINT ["/home/nonroot/venv/bin/python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
