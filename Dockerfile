@@ -5,7 +5,8 @@ RUN python -m venv /home/nonroot/venv
 ENV PATH="/home/nonroot/venv/bin:$PATH"
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt \
+    && (pip uninstall -y pip setuptools wheel || true)
 
 FROM cgr.dev/chainguard/python:latest
 
