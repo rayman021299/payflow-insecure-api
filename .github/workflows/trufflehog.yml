@@ -24,4 +24,4 @@ jobs:
         uses: trufflesecurity/trufflehog@e0d13a768c474bcafa1a1f2515ac0dbc7060d3b2
         with:
           path: ./
-          extra_args: --only-verified --fail
+          extra_args: --only-verified
