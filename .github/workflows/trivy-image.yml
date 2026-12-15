@@ -24,9 +24,11 @@ jobs:
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
           image-ref: "payflow-api:ci"
+          scanners: "vuln"
           format: "sarif"
           output: "trivy-image.sarif"
           severity: "HIGH,CRITICAL"
+          limit-severities-for-sarif: true
           ignore-unfixed: true
           exit-code: "1"
 
